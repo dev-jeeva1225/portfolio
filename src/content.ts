@@ -148,7 +148,7 @@ export const caseStudyFacts = [
 export const sectionIntros = {
   strengths: 'The short version, with proof from real production work.',
   fixes: 'A few bugs and design calls I traced end to end.',
-  projects: 'Prototypes from my internship at Bluecopa, and earlier work from university. Filter by area.',
+  projects: 'Personal builds, prototypes from my internship at Bluecopa, and earlier work from university. Filter by area.',
 }
 
 export const fixes = [
@@ -175,6 +175,26 @@ export const fixes = [
   {
     problem: 'Cells starting with = could run as formulas in Excel',
     fix: 'Escaped them in every output file.',
+  },
+]
+
+// Personal projects, newest first. `live` shows a "Live app" link, `link` a "Code" link.
+export const personal = [
+  {
+    title: 'TradeVelocity: analytics for active traders',
+    body: 'Turns a trader’s daily P/L, brokerage, expenses and fixed obligations (rent, EMI, chit funds) into a running day-by-day ledger. A pure, framework-free finance engine derives net worth, cash runway, auto-savings from profits, expectancy, max drawdown and win/loss streaks. Supabase auth and Postgres with per-user upserts and optimistic UI updates. Every chart, from the equity curve to the calendar heatmap, is hand-built in SVG with no charting library.',
+    tags: ['React 19', 'Vite', 'Supabase', 'PostgreSQL', 'SVG charts', 'Tailwind CSS'],
+    categories: ['Full-stack', 'Frontend'],
+    live: 'https://trade-velocity-alpha.vercel.app',
+    link: 'https://github.com/dev-jeeva1225/TradeVelocity',
+  },
+  {
+    title: 'Multi-user expense and debt tracker',
+    body: 'A Next.js App Router app where each user logs daily spending, tracks who owes whom, and gets monthly reports with category and daily-spend charts. NextAuth credentials login with bcrypt and JWT sessions, middleware-protected routes, and per-user data isolation checked in every API route. Zod-validated endpoints over Prisma and PostgreSQL, with tag-based server caching that keeps dashboards fast and refreshes them the moment data changes.',
+    tags: ['Next.js 14', 'TypeScript', 'Prisma', 'PostgreSQL', 'NextAuth', 'Zod', 'Recharts'],
+    categories: ['Full-stack', 'Backend'],
+    live: 'https://expense-tracker-ten-chi-31.vercel.app',
+    link: 'https://github.com/dev-jeeva1225/expense-tracker',
   },
 ]
 

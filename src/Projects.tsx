@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
-import { earlier, prototypes } from './content'
+import { earlier, personal, prototypes } from './content'
 import { spotlight } from './fx'
 
-type Project = (typeof prototypes)[number] & { era: string }
+type Project = (typeof prototypes)[number] & { era: string; link?: string; live?: string }
 
 const all: Project[] = [
+  ...personal.map((p) => ({ ...p, era: 'Personal project, 2026' })),
   ...prototypes.map((p) => ({ ...p, era: 'Internship prototype, 2025–26' })),
   ...earlier.map((p) => ({ ...p, era: 'University, 2021–25' })),
 ]
@@ -61,6 +62,42 @@ export function Projects() {
                   {p.title}
                 </h3>
                 <p className="mt-1 text-[14px] text-ink-soft">{p.era}</p>
+                {(p.live || p.link) && (
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {p.live && (
+                      <a
+                        href={p.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group/link inline-flex items-center gap-1.5 rounded-full bg-cobalt px-3 py-1 text-[13px] font-medium text-sheet transition-opacity hover:opacity-90"
+                      >
+                        <span className="relative flex size-1.5" aria-hidden>
+                          <span className="absolute inset-0 animate-ping rounded-full bg-sheet opacity-70 motion-reduce:hidden" />
+                          <span className="relative size-1.5 rounded-full bg-sheet" />
+                        </span>
+                        Live app
+                        <svg viewBox="0 0 12 12" className="size-3 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+                          <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
+                        </svg>
+                        <span className="sr-only">: {p.title}</span>
+                      </a>
+                    )}
+                    {p.link && (
+                      <a
+                        href={p.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group/link inline-flex items-center gap-1.5 rounded-full border border-grid px-3 py-1 text-[13px] font-medium text-ink-soft transition-colors hover:border-cobalt hover:text-cobalt"
+                      >
+                        Code
+                        <svg viewBox="0 0 12 12" className="size-3 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+                          <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
+                        </svg>
+                        <span className="sr-only">for {p.title} on GitHub</span>
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
               <div>
                 <p className="max-w-[64ch] leading-relaxed">{p.body}</p>
