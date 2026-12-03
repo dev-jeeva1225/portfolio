@@ -9,7 +9,7 @@ export const profile = {
   email: 'allujeevan1225@gmail.com',
   phone: '+91-8639027170',
   linkedin: 'https://www.linkedin.com/in/JeevanAllu',
-  github: 'https://github.com/JeevanAllu',
+  github: 'https://github.com/dev-jeeva1225',
   // Drop your resume PDF into /public as resume.pdf to enable the download link.
   resume: './resume.pdf',
   // Hero. Words listed in headlineHighlight get the moving gradient.
