@@ -1,0 +1,244 @@
+// All copy on the site lives here, so it can be updated without touching layout code.
+
+export const profile = {
+  name: 'Jeevan Allu',
+  role: 'Full-stack engineer',
+  // Shown in the hero pill next to the role. Set to '' to hide.
+  status: 'Open to Software Engineer roles',
+  location: 'Bengaluru, India',
+  email: 'allujeevan1225@gmail.com',
+  phone: '+91-8639027170',
+  linkedin: 'https://www.linkedin.com/in/JeevanAllu',
+  github: 'https://github.com/JeevanAllu',
+  // Drop your resume PDF into /public as resume.pdf to enable the download link.
+  resume: './resume.pdf',
+  // Hero. Words listed in headlineHighlight get the moving gradient.
+  headline: 'I ship full-stack products end to end, from polished UIs to data pipelines and LLM systems.',
+  headlineHighlight: ['ship', 'LLM'],
+  // Phrases that rotate after "Currently building".
+  building: ['full-stack products', 'applied-AI features', 'data pipelines', 'real-time systems'],
+  intro:
+    'Member of Technical Staff at Bluecopa, where I own features across the stack: Svelte interfaces, Node services, Spring Boot APIs and Python workflow runtimes. Most of my work sits where product meets data, with applied LLMs and pipelines. I joined as a data engineering intern and moved to full-time in six months.',
+}
+
+// Closing section. Words listed in highlight get the moving gradient.
+export const contact = {
+  heading: 'Hiring engineers who ship? Let’s talk.',
+  highlight: ['ship'],
+  body: 'I’m looking for full-stack, backend and applied-AI engineering roles at product companies. Email is the quickest way to reach me.',
+}
+
+export const stats = [
+  { value: '200+', label: 'merged pull requests since April 2026' },
+  { value: '636', label: 'automated test cases added' },
+  { value: '6', label: 'months from data engineering intern to full-time engineer' },
+]
+
+// "What I bring": the keywords a recruiter scans for, each backed by real work on this page.
+export const strengths = [
+  {
+    title: 'Backend and API design',
+    proof: 'Node.js/Express and Spring Boot services with token auth, rate limiting, Zod-validated contracts and multi-tenant (workspace-scoped) data access.',
+  },
+  {
+    title: 'Applied AI and LLM engineering',
+    proof: 'Production LLM features with schema-enforced structured outputs on Anthropic and Gemini, plus model benchmarking on cost against accuracy.',
+  },
+  {
+    title: 'Distributed and event-driven systems',
+    proof: 'Temporal workflows, Google Pub/Sub event pipelines, idempotent webhooks and WebSocket sync across many concurrent clients.',
+  },
+  {
+    title: 'Data engineering',
+    proof: 'Ingestion-to-transformation pipelines on BigQuery, dbt and PostgreSQL, with reconciliation logic and SQL performance tuning.',
+  },
+  {
+    title: 'Reliability and code quality',
+    proof: '636 automated tests, zero-downtime database migrations, concurrency-safe writes with PostgreSQL advisory locks, and root-cause debugging in production.',
+  },
+  {
+    title: 'Product-minded frontend',
+    proof: 'Svelte 5, SvelteKit and React interfaces with AG Grid, real-time WebRTC and WebSocket features, and access-control fixes for role-based views.',
+  },
+]
+
+export const roles = [
+  {
+    title: 'Member of Technical Staff',
+    org: 'Bluecopa',
+    period: 'Apr 2026 – present',
+    summary:
+      'Own an LLM-assisted file-mapping engine end to end, and ship features and fixes across dashboards, workflows, financial statements, pipelines, workspaces and connectors.',
+    points: [
+      'Designed, built and own an LLM-assisted service that maps any CSV, Excel or JSON file onto a dataset schema, across 3 services and 48 merged pull requests, then shipped it into automated workflows as a reusable transform step.',
+      'Built concurrency-safe run history in the Spring Boot data-plane API: idempotent run keys claimed under PostgreSQL advisory locks, with multi-tenant, workspace-scoped lookups.',
+      'Improved reliability with a standard error contract across services: readable root causes instead of Python tracebacks, and no wasted retries for failures that cannot succeed.',
+      'Root-caused recurring bulk-export failures to stale metric metadata in saved configs, fixed the save path, and built a self-service diagnosis tool that repairs old configs in bulk.',
+      'Debugged and fixed production issues in Svelte 5, including a data migration that cross-wired file pointers, a sharing race condition and a role-based access-control gap in dashboards.',
+      'Built workspace creation with BigQuery warehouse setup and per-workspace blob storage, file-storage trash and restore, and ERP and payments connectors.',
+    ],
+  },
+  {
+    title: 'Junior Data Engineer Intern',
+    org: 'Bluecopa',
+    period: 'Nov 2025 – Apr 2026',
+    summary: 'Data flows behind metrics, P&L and balance sheets, plus three AI and real-time prototypes.',
+    points: [
+      'Built ingestion-to-transformation data flows for financial constructs, and improved reconciliation logic and SQL performance.',
+      'Prototyped document processing, event-driven email and browser calling systems, described below.',
+    ],
+  },
+  {
+    title: 'Full-stack Development Intern',
+    org: 'HMI Engineering Services',
+    period: 'Jun – Dec 2024',
+    summary:
+      'Java, Spring Boot and React web applications with PostgreSQL, JPA/Hibernate and JWT authentication, in an Agile team.',
+    points: [],
+  },
+]
+
+// The featured case study. Written as an engineering problem rather than a product
+// pitch: what was hard, how it was solved, and what came out of it.
+export const caseStudy = {
+  // Short summary shown beside the section title.
+  intro: 'An LLM-assisted engine that maps any spreadsheet onto a dataset schema. I designed and built it, from parser to audit trail.',
+  title: 'From messy spreadsheet to clean, auditable dataset',
+  context: 'Designed and built end to end · 2026',
+  problem:
+    'Finance teams receive files from banks, ERPs and vendors in every shape: mixed date formats, bracketed negatives, blank headers, even formulas inside data cells. Every upload needed manual cleanup before anyone could trust it.',
+  approach:
+    'An LLM proposes a column mapping as a strict, schema-enforced spec. A deterministic engine applies it, so the result is testable, repeatable and fully audited.',
+  outcomes: [
+    { value: '5', label: 'file formats parsed: CSV, XLSX, XLS, XLSB and JSON' },
+    { value: '0', label: 'model calls when a saved mapping replays on next month’s file' },
+    { value: '3', label: 'services shipped: Node.js, Python on Temporal, Spring Boot + PostgreSQL' },
+  ],
+}
+
+// The pipeline really is a sequence, so it is shown as numbered steps.
+export const caseStudySteps = [
+  {
+    title: 'Parse whatever arrives',
+    body: 'CSV, XLSX, XLS, XLSB and JSON, across multiple sheets. Excel serial dates, mixed date formats in one column, two-digit years and blank headers are all handled before anything else runs.',
+  },
+  {
+    title: 'Let the LLM propose, not decide',
+    body: 'Anthropic or Gemini models suggest a column mapping as a schema-enforced spec. Users can edit that spec in plain language, or answer rules for blocked columns in a short chat.',
+  },
+  {
+    title: 'Apply it deterministically',
+    body: 'A transform engine compiles the spec and applies it: type coercion, extra columns passed through, missing ones filled. The same spec replays on next month’s file with no model call.',
+  },
+  {
+    title: 'Leave an audit trail',
+    body: 'Every run writes an audit workbook that traces each rejected or modified row to the rule that caused it, keeps the original file, and records run history.',
+  },
+]
+
+export const caseStudyFacts = [
+  'Node.js and Express service with token auth, workspace scoping, rate limits and Zod-validated routes',
+  'Workflow step: the same mapping as an automation action across a SvelteKit UI, a Python executor on Temporal, and a Spring Boot + PostgreSQL mapping store keyed by SHA-256 column signatures',
+  'Zero-downtime Flyway index migrations',
+  'Spreadsheet formula-injection protection, verified against pyxlsb and pandas',
+  '48 merged pull requests across 3 services',
+]
+
+// One-line intros shown under section titles.
+export const sectionIntros = {
+  strengths: 'The short version, with proof from real production work.',
+  fixes: 'A few bugs and design calls I traced end to end.',
+  projects: 'Prototypes from my internship at Bluecopa, and earlier work from university. Filter by area.',
+}
+
+export const fixes = [
+  {
+    problem: 'Free-form LLM output could break a transform',
+    fix: 'Restricted the model to a schema-enforced mapping spec; the transform itself stays deterministic and testable.',
+  },
+  {
+    problem: 'Users saw Python tracebacks, and bad files retried again and again',
+    fix: 'Returned readable root causes with stage and next action, and let non-retryable failures skip the retry policy.',
+  },
+  {
+    problem: 'Saved column mappings were never offered again',
+    fix: 'Traced it across UI, API and storage; mappings are now stored per data stream and replayed.',
+  },
+  {
+    problem: 'A dashboard setting still showed unshared pages to viewers',
+    fix: 'Fixed page filtering for the viewer role.',
+  },
+  {
+    problem: 'Dashboard KPIs showed stale numbers',
+    fix: 'Loaded metrics through their published definitions, keeping old reports working.',
+  },
+  {
+    problem: 'Cells starting with = could run as formulas in Excel',
+    fix: 'Escaped them in every output file.',
+  },
+]
+
+export const prototypes = [
+  {
+    title: 'Claims from vendor PDFs',
+    body: 'Text PDFs go to PDFPlumber and PDFMiner, scans to Tesseract OCR; regex clean-up, LLM extraction with DSPy, then validation. I benchmarked models on cost against accuracy.',
+    tags: ['Python', 'DSPy', 'Tesseract OCR', 'LLM evaluation'],
+    categories: ['AI and LLMs', 'Backend'],
+  },
+  {
+    title: 'Email that keeps the thread',
+    body: 'A send, receive and reply system on EmailEngine and Gmail. Google Pub/Sub pushes events to webhooks and FastAPI, which replaced polling; thread and message IDs keep conversations together.',
+    tags: ['FastAPI', 'Google Pub/Sub', 'Webhooks', 'Docker'],
+    categories: ['Backend', 'Real-time'],
+  },
+  {
+    title: 'Calling customers from the browser',
+    body: 'WebRTC calling for collections agents, bridged to phone numbers over SIP/PSTN. A FastAPI layer runs the call lifecycle, with idempotent webhooks and WebSocket sync for many agents at once.',
+    tags: ['WebRTC', 'SIP/PSTN', 'WebSockets', 'OAuth'],
+    categories: ['Real-time', 'Backend'],
+  },
+]
+
+export const earlier = [
+  {
+    title: 'Nutrient deficiency in coffee leaves',
+    body: 'MobileNet classification and a YOLOv8 detector trained on CVAT-annotated images, with organic remedy recommendations. Published at ICSVREC 2025 (Taylor & Francis).',
+    tags: ['Deep learning', 'YOLOv8', 'MobileNet'],
+    categories: ['AI and LLMs'],
+  },
+  {
+    title: 'Real-time speedometer',
+    body: 'React, Node.js and MongoDB app streaming simulated speed readings every second over Socket.IO to a live gauge.',
+    tags: ['React', 'Socket.IO', 'MongoDB'],
+    categories: ['Real-time', 'Frontend'],
+  },
+  {
+    title: 'Digital library',
+    body: 'Spring Boot REST APIs for issuing and returning books and managing users, with Spring Data JPA and authentication.',
+    tags: ['Java', 'Spring Boot', 'JPA'],
+    categories: ['Backend'],
+  },
+]
+
+export const skills = [
+  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'Java'] },
+  { group: 'Frontend', items: ['Svelte 5', 'SvelteKit', 'React', 'Tailwind CSS', 'AG Grid'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'Spring Boot', 'FastAPI', 'REST', 'WebSockets', 'WebRTC'] },
+  { group: 'Data and infrastructure', items: ['PostgreSQL', 'BigQuery', 'dbt', 'Temporal', 'Flyway', 'Google Pub/Sub', 'Docker'] },
+  { group: 'AI', items: ['Structured LLM outputs', 'Anthropic', 'Gemini', 'Vercel AI SDK', 'DSPy', 'Tesseract OCR'] },
+  { group: 'Testing and delivery', items: ['Vitest', 'Supertest', 'pytest', 'JUnit', 'Git', 'GitHub', 'GitHub Actions'] },
+]
+
+export const education = {
+  school: 'Vishnu Institute of Technology, Bhimavaram',
+  degree: 'B.Tech in Computer Science and Engineering, Honors in Artificial Intelligence',
+  period: '2021 – 2025',
+  grade: 'CGPA 9.09 / 10',
+}
+
+export const recognition = [
+  'Paper: “Deep Learning-Based Detection of Nutrient Deficiency in Coffee Plants Using Leaf Analysis and Organic Remedy Recommendations”, ICSVREC 2025, Taylor & Francis',
+  'Second prize, Debugging Derby, VALIANT 2K23',
+  'ServiceNow Certified System Administrator and Certified Application Developer',
+  'Represented JNV in the inter-school national badminton championship, Hyderabad region',
+]

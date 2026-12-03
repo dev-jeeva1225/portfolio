@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeevan Allu · Software Engineer (Full-stack, Backend, Applied AI)</title>
+    <meta name="description" content="Jeevan Allu is a full-stack engineer at Bluecopa in Bengaluru, shipping full-stack products, data pipelines and applied-LLM features with TypeScript, Svelte, Spring Boot and Python." />
+    <meta property="og:title" content="Jeevan Allu · Software Engineer (Full-stack, Backend, Applied AI)" />
+    <meta property="og:description" content="I ship full-stack products end to end, from polished UIs to data pipelines and LLM systems." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#F3F5F8" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jeevan Allu",
+        "jobTitle": "Software Engineer",
+        "telephone": "+91-8639027170",
+        "worksFor": { "@type": "Organization", "name": "Bluecopa" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+        "alumniOf": "Vishnu Institute of Technology",
+        "sameAs": ["https://www.linkedin.com/in/JeevanAllu", "https://github.com/JeevanAllu"],
+        "knowsAbout": ["Full-stack development", "Backend engineering", "TypeScript", "Python", "Spring Boot", "Node.js", "PostgreSQL", "LLM engineering", "Data engineering", "System design"]
+      }
+    </script>
+    <script>
+      // Set the theme before first paint so there is no flash.
+      try {
+        var t = localStorage.getItem('theme')
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0D1624')
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

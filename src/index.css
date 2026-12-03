@@ -1,0 +1,249 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palette: a ledger page. Cool paper, navy ink, spreadsheet gridlines,
+   cobalt for anything mapped or clickable, amber for flagged cells, mint for
+   cleaned ones. Dark mode is the same ledger after hours. */
+:root {
+  --paper: #F3F5F8;
+  --sheet: #FFFFFF;
+  --ink: #10233F;
+  --ink-soft: #4A5D78;
+  --grid: #CFD8E3;
+  --grid-soft: #E3E9F0;
+  --cobalt: #2449D8;
+  --cobalt-wash: #E6ECFD;
+  --amber: #A9640A;
+  --amber-wash: #FCF0DA;
+  --mint: #1E7A57;
+  --mint-wash: #E2F3EB;
+  --shadow: rgba(16, 35, 63, 0.35);
+  color-scheme: light;
+}
+.dark {
+  --paper: #0D1624;
+  --sheet: #131F31;
+  --ink: #E4EAF3;
+  --ink-soft: #97A7BF;
+  --grid: #2A3A52;
+  --grid-soft: #1B293D;
+  --cobalt: #86A2FF;
+  --cobalt-wash: #1C2A55;
+  --amber: #F2B860;
+  --amber-wash: #3A2A12;
+  --mint: #63D3A6;
+  --mint-wash: #123529;
+  --shadow: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-grid: var(--grid);
+  --color-grid-soft: var(--grid-soft);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-wash: var(--cobalt-wash);
+  --color-amber: var(--amber);
+  --color-amber-wash: var(--amber-wash);
+  --color-mint: var(--mint);
+  --color-mint-wash: var(--mint-wash);
+}
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body { overflow-x: clip; }
+  ::selection { background: var(--cobalt); color: var(--paper); }
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    border: 1px solid var(--grid);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0 5px;
+    color: var(--ink-soft);
+    background: var(--sheet);
+  }
+}
+
+/* Theme switch: the new theme spreads out from the toggle (see theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+@utility link {
+  color: var(--cobalt);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--cobalt) 40%, transparent);
+  transition: text-decoration-color 150ms;
+  &:hover { text-decoration-color: var(--cobalt); }
+}
+
+/* ---------- Motion layer ---------- */
+
+/* Cards that light up under the cursor: a soft wash plus a glowing edge. */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+  &::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--cobalt) 11%, transparent), transparent 65%);
+  }
+  &::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--cobalt), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -24px var(--shadow);
+  }
+  &:hover::before,
+  &:hover::after { opacity: 1; }
+}
+
+/* Moving gradient for highlighted words. */
+@utility text-shimmer {
+  background: linear-gradient(100deg, var(--cobalt) 0%, var(--mint) 35%, var(--cobalt) 70%, var(--mint) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer { to { background-position: -220% 0; } }
+
+/* Hero backdrop: spreadsheet gridlines that drift, lit where the cursor is. */
+.grid-lines,
+.grid-glow {
+  background-size: 56px 56px;
+  animation: grid-pan 24s linear infinite;
+}
+.grid-lines {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  opacity: 0.5;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 20%, transparent 75%);
+}
+.grid-glow {
+  background-image:
+    linear-gradient(to right, var(--cobalt) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cobalt) 1px, transparent 1px);
+  opacity: 0.55;
+  mask-image: radial-gradient(220px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 75%);
+}
+@keyframes grid-pan { to { background-position: 56px 56px; } }
+
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.32;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.aurora-a { width: 38rem; height: 26rem; top: -8rem; right: 4%; background: var(--cobalt); }
+.aurora-b { width: 28rem; height: 22rem; top: 14rem; left: 6%; background: var(--mint); opacity: 0.2; animation-duration: 28s; animation-direction: alternate-reverse; }
+.dark .aurora { opacity: 0.18; }
+.dark .aurora-b { opacity: 0.12; }
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-6rem, 3rem, 0) scale(1.12); }
+  100% { transform: translate3d(4rem, -2rem, 0) scale(0.95); }
+}
+
+.cursor-glow {
+  background: radial-gradient(circle, color-mix(in srgb, var(--cobalt) 13%, transparent), transparent 62%);
+}
+.dark .cursor-glow {
+  background: radial-gradient(circle, color-mix(in srgb, var(--cobalt) 10%, transparent), transparent 62%);
+}
+
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.scroll-dot { animation: scroll-dot 1.8s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-lines, .grid-glow, .aurora, .marquee-track, .text-shimmer, .scroll-dot { animation: none; }
+  .marquee-track { flex-wrap: wrap; width: auto; }
+  .marquee-track > ul + ul { display: none; }
+  .marquee-track > ul { flex-wrap: wrap; row-gap: 0.5rem; }
+}
+
+@utility dash-list {
+  & > li { position: relative; padding-left: 1.25rem; }
+  & > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 0.625rem;
+    height: 1px;
+    background: var(--ink-soft);
+  }
+}
