@@ -236,6 +236,7 @@ export const earlier = [
     body: 'MobileNet classification and a YOLOv8 detector trained on CVAT-annotated images, with organic remedy recommendations. Published at ICSVREC 2025 (Taylor & Francis).',
     tags: ['Deep learning', 'YOLOv8', 'MobileNet'],
     categories: ['AI and LLMs'],
+    live: 'https://nutrientdeficiency.vercel.app',
   },
   {
     title: 'Real-time speedometer',
