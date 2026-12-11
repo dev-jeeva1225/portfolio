@@ -88,14 +88,6 @@ export const roles = [
       'Prototyped document processing, event-driven email and browser calling systems, described below.',
     ],
   },
-  {
-    title: 'Full-stack Development Intern',
-    org: 'HMI Engineering Services',
-    period: 'Jun – Dec 2024',
-    summary:
-      'Java, Spring Boot and React web applications with PostgreSQL, JPA/Hibernate and JWT authentication, in an Agile team.',
-    points: [],
-  },
 ]
 
 // The featured case study. Written as an engineering problem rather than a product
