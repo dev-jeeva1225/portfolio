@@ -178,8 +178,19 @@ export const fixes = [
   },
 ]
 
-// Personal projects, newest first. `live` shows a "Live app" link, `link` a "Code" link.
+// Personal projects, newest first. `live` shows a "Live app" link, `demo` an extra live link
+// (labelled by `demoLabel`), `link` a "Code" link.
 export const personal = [
+  {
+    title: 'Prahari AI: a guard between your app and the LLM',
+    body: 'An OpenAI-compatible LLM gateway built for Indian apps: point the standard OpenAI SDK at it and every call is protected. It masks Aadhaar, PAN, card and UPI details before the provider sees them and restores them in the answer, even mid-stream. An exact and a pgvector semantic cache cut cost, with an entity guard that refuses near-matches whose amounts or IDs differ, measured on an adversarial eval set. Per-key budgets in rupees, Postgres token-bucket rate limits, and provider failover with circuit breakers. A React dashboard shows spend, savings and a per-stage timing waterfall for every request, and an example support chatbot shows the gateway at work. Runs at zero cost on Render, Neon and Vercel.',
+    tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'pgvector', 'ONNX embeddings', 'React 19', 'TypeScript', 'Docker'],
+    categories: ['AI and LLMs', 'Backend', 'Full-stack'],
+    live: 'https://prahari-ai-sigma.vercel.app',
+    demo: 'https://paysetu-support.vercel.app',
+    demoLabel: 'Example chatbot',
+    link: 'https://github.com/dev-jeeva1225/prahari-ai',
+  },
   {
     title: 'TradeVelocity: analytics for active traders',
     body: 'Turns a trader’s daily P/L, brokerage, expenses and fixed obligations (rent, EMI, chit funds) into a running day-by-day ledger. A pure, framework-free finance engine derives net worth, cash runway, auto-savings from profits, expectancy, max drawdown and win/loss streaks. Supabase auth and Postgres with per-user upserts and optimistic UI updates. Every chart, from the equity curve to the calendar heatmap, is hand-built in SVG with no charting library.',

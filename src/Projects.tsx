@@ -3,7 +3,7 @@ import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { earlier, personal, prototypes } from './content'
 import { spotlight } from './fx'
 
-type Project = (typeof prototypes)[number] & { era: string; link?: string; live?: string }
+type Project = (typeof prototypes)[number] & { era: string; link?: string; live?: string; demo?: string; demoLabel?: string }
 
 const all: Project[] = [
   ...personal.map((p) => ({ ...p, era: 'Personal project, 2026' })),
@@ -62,7 +62,7 @@ export function Projects() {
                   {p.title}
                 </h3>
                 <p className="mt-1 text-[14px] text-ink-soft">{p.era}</p>
-                {(p.live || p.link) && (
+                {(p.live || p.demo || p.link) && (
                   <div className="mt-3 flex flex-wrap items-center gap-2">
                     {p.live && (
                       <a
@@ -76,6 +76,20 @@ export function Projects() {
                           <span className="relative size-1.5 rounded-full bg-sheet" />
                         </span>
                         Live app
+                        <svg viewBox="0 0 12 12" className="size-3 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+                          <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
+                        </svg>
+                        <span className="sr-only">: {p.title}</span>
+                      </a>
+                    )}
+                    {p.demo && (
+                      <a
+                        href={p.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group/link inline-flex items-center gap-1.5 rounded-full border border-cobalt/40 px-3 py-1 text-[13px] font-medium text-cobalt transition-colors hover:border-cobalt hover:bg-cobalt/5"
+                      >
+                        {p.demoLabel ?? 'Demo'}
                         <svg viewBox="0 0 12 12" className="size-3 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
                           <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
                         </svg>
