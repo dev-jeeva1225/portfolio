@@ -5,7 +5,7 @@ export const profile = {
   role: 'Full-stack and applied-AI engineer',
   // Shown in the hero pill next to the role. Set to '' to hide.
   status: 'Open to full-stack and applied-AI roles',
-  location: 'Bengaluru / Hyderabad, India',
+  location: 'Bengaluru & Hyderabad, India',
   email: 'allujeevan1225@gmail.com',
   phone: '+91-8639027170',
   linkedin: 'https://www.linkedin.com/in/JeevanAllu',

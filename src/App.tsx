@@ -297,7 +297,7 @@ function CopyIcon({ done }: { done: boolean }) {
   )
 }
 
-/** Local time in Bengaluru, so visitors in other time zones know when I'm around. */
+/** Local time in India (IST), so visitors in other time zones know when I'm around. */
 function LocalTime() {
   const fmt = () => new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date())
   const [time, setTime] = useState(fmt)
@@ -802,7 +802,7 @@ export default function App() {
       <footer className="border-t border-grid">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5 py-6 text-[14px] text-ink-soft md:px-8">
           <p>
-            © {new Date().getFullYear()} {profile.name} · Bengaluru, <LocalTime />
+            © {new Date().getFullYear()} {profile.name} · Bengaluru &amp; Hyderabad, <LocalTime />
           </p>
           <p className="hidden sm:block">
             Press <kbd>/</kbd> to search this page
