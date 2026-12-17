@@ -29,7 +29,7 @@ export const contact = {
 }
 
 export const stats = [
-  { value: '200+', label: 'merged pull requests since April 2026' },
+  { value: '170+', label: 'merged pull requests since April 2026' },
   { value: '636', label: 'automated test cases added' },
   { value: '6', label: 'months from data engineering intern to full-time engineer' },
 ]
