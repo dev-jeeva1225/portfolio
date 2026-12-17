@@ -2,10 +2,10 @@
 
 export const profile = {
   name: 'Jeevan Allu',
-  role: 'Full-stack engineer',
+  role: 'Full-stack and applied-AI engineer',
   // Shown in the hero pill next to the role. Set to '' to hide.
-  status: 'Open to Software Engineer roles',
-  location: 'Bengaluru, India',
+  status: 'Open to full-stack and applied-AI roles',
+  location: 'Bengaluru / Hyderabad, India',
   email: 'allujeevan1225@gmail.com',
   phone: '+91-8639027170',
   linkedin: 'https://www.linkedin.com/in/JeevanAllu',
@@ -18,7 +18,7 @@ export const profile = {
   // Phrases that rotate after "Currently building".
   building: ['full-stack products', 'applied-AI features', 'data pipelines', 'real-time systems'],
   intro:
-    'Member of Technical Staff at Bluecopa, where I own features across the stack: Svelte interfaces, Node services, Spring Boot APIs and Python workflow runtimes. Most of my work sits where product meets data, with applied LLMs and pipelines. I joined as a data engineering intern and moved to full-time in six months.',
+    'Member of Technical Staff at Bluecopa, where I own features across the stack: Svelte interfaces, Node services, Spring Boot APIs and Python workflow runtimes. Most of my work sits where product meets data, with applied LLMs and pipelines. I joined as a data engineering intern and moved to full-time in six months. Outside work I built Prahari AI, an LLM gateway with PII masking, a semantic cache and a RAG docs assistant, each measured with its own eval set.',
 }
 
 // Closing section. Words listed in highlight get the moving gradient.
@@ -38,11 +38,11 @@ export const stats = [
 export const strengths = [
   {
     title: 'Backend and API design',
-    proof: 'Node.js/Express and Spring Boot services with token auth, rate limiting, Zod-validated contracts and multi-tenant (workspace-scoped) data access.',
+    proof: 'Spring Boot and Node.js/Express services with token auth, rate limiting, Resilience4j circuit breakers, Zod-validated contracts and multi-tenant (workspace-scoped) data access.',
   },
   {
     title: 'Applied AI and LLM engineering',
-    proof: 'Production LLM features with schema-enforced structured outputs on Anthropic and Gemini, plus model benchmarking on cost against accuracy.',
+    proof: 'Production LLM features with schema-enforced structured outputs on Anthropic and Gemini, a hybrid-retrieval RAG assistant (BM25 + embeddings), and eval sets for every model-facing feature: PII masking, semantic cache, retrieval and cost against accuracy.',
   },
   {
     title: 'Distributed and event-driven systems',
@@ -54,7 +54,7 @@ export const strengths = [
   },
   {
     title: 'Reliability and code quality',
-    proof: '636 automated tests, zero-downtime database migrations, concurrency-safe writes with PostgreSQL advisory locks, and root-cause debugging in production.',
+    proof: '636 automated tests at work and 400+ on Prahari (JUnit 5, Testcontainers, WireMock, k6 load tests), zero-downtime database migrations, concurrency-safe writes with PostgreSQL advisory locks, and root-cause debugging in production.',
   },
   {
     title: 'Product-minded frontend',
@@ -74,7 +74,7 @@ export const roles = [
       'Built concurrency-safe run history in the Spring Boot data-plane API: idempotent run keys claimed under PostgreSQL advisory locks, with multi-tenant, workspace-scoped lookups.',
       'Improved reliability with a standard error contract across services: readable root causes instead of Python tracebacks, and no wasted retries for failures that cannot succeed.',
       'Root-caused recurring bulk-export failures to stale metric metadata in saved configs, fixed the save path, and built a self-service diagnosis tool that repairs old configs in bulk.',
-      'Debugged and fixed production issues in Svelte 5, including a data migration that cross-wired file pointers, a sharing race condition and a role-based access-control gap in dashboards.',
+      'Closed 160+ Jira tickets across 170+ pull requests, including a release-blocking cross-workspace user leak, a portal permission leak, a data migration that cross-wired file pointers, and a logger storm cut from 30 calls per page to 1.',
       'Built workspace creation with BigQuery warehouse setup and per-workspace blob storage, file-storage trash and restore, and ERP and payments connectors.',
     ],
   },
@@ -175,8 +175,8 @@ export const fixes = [
 export const personal = [
   {
     title: 'Prahari AI: a guard between your app and the LLM',
-    body: 'An OpenAI-compatible LLM gateway built for Indian apps: point the standard OpenAI SDK at it and every call is protected. It masks Aadhaar, PAN, card and UPI details before the provider sees them and restores them in the answer, even mid-stream. An exact and a pgvector semantic cache cut cost, with an entity guard that refuses near-matches whose amounts or IDs differ, measured on an adversarial eval set. Per-key budgets in rupees, Postgres token-bucket rate limits, and provider failover with circuit breakers. A React dashboard shows spend, savings and a per-stage timing waterfall for every request, and an example support chatbot shows the gateway at work. Runs at zero cost on Render, Neon and Vercel.',
-    tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'pgvector', 'ONNX embeddings', 'React 19', 'TypeScript', 'Docker'],
+    body: 'An OpenAI-compatible LLM gateway built for Indian apps: point the standard OpenAI SDK at it and every call is protected. It masks Aadhaar, PAN, card and UPI details before the provider sees them and restores them in the answer, even mid-stream (100% precision and recall on 554 synthetic entities). An exact and a pgvector semantic cache cut cost, with an entity guard that refuses near-matches whose amounts or IDs differ: false hits fell from 48.1% to 0% on 216 adversarial pairs, and cache hits return in 33 ms at p95. Per-key budgets in rupees, Postgres token-bucket rate limits, and Gemini to Groq failover with Resilience4j circuit breakers. Ask Prahari, a RAG docs assistant, answers with citations using hybrid BM25 + MiniLM retrieval (Hit@5 86.7% on a held-out question set). A React dashboard shows spend, savings and a per-stage timing waterfall for every request. 400+ automated tests, 92.1% core coverage, and it runs at zero cost on Render, Neon and Vercel.',
+    tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'pgvector', 'RAG', 'ONNX embeddings', 'Resilience4j', 'React 19', 'TypeScript', 'Docker'],
     categories: ['AI and LLMs', 'Backend', 'Full-stack'],
     live: 'https://prahari-ai-sigma.vercel.app',
     demo: 'https://paysetu-support.vercel.app',
@@ -245,12 +245,12 @@ export const earlier = [
 ]
 
 export const skills = [
-  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'Java'] },
+  { group: 'Languages', items: ['Java', 'Python', 'TypeScript', 'SQL', 'JavaScript'] },
   { group: 'Frontend', items: ['Svelte 5', 'SvelteKit', 'React', 'Tailwind CSS', 'AG Grid'] },
-  { group: 'Backend', items: ['Node.js', 'Express', 'Spring Boot', 'FastAPI', 'REST', 'WebSockets', 'WebRTC'] },
-  { group: 'Data and infrastructure', items: ['PostgreSQL', 'BigQuery', 'dbt', 'Temporal', 'Flyway', 'Google Pub/Sub', 'Docker'] },
-  { group: 'AI', items: ['Structured LLM outputs', 'Anthropic', 'Gemini', 'Vercel AI SDK', 'DSPy', 'Tesseract OCR'] },
-  { group: 'Testing and delivery', items: ['Vitest', 'Supertest', 'pytest', 'JUnit', 'Git', 'GitHub', 'GitHub Actions'] },
+  { group: 'Backend', items: ['Spring Boot', 'Resilience4j', 'FastAPI', 'Node.js', 'Express', 'REST', 'WebSockets', 'WebRTC'] },
+  { group: 'Data and infrastructure', items: ['PostgreSQL', 'pgvector', 'BigQuery', 'dbt', 'Temporal', 'Flyway', 'Google Pub/Sub', 'Docker'] },
+  { group: 'AI', items: ['RAG', 'LLM evals', 'Structured LLM outputs', 'Anthropic', 'Gemini', 'Vercel AI SDK', 'DSPy', 'ONNX', 'Tesseract OCR'] },
+  { group: 'Testing and delivery', items: ['JUnit 5', 'Testcontainers', 'WireMock', 'k6', 'Vitest', 'Supertest', 'pytest', 'Git', 'GitHub', 'GitHub Actions'] },
 ]
 
 export const education = {
