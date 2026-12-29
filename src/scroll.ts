@@ -19,3 +19,9 @@ export function scrollToId(id: string) {
 
 export const stopScroll = () => lenis?.stop()
 export const resumeScroll = () => lenis?.start()
+
+/** Scroll the page to an absolute position, smoothly when smooth scrolling is on. */
+export function scrollToY(y: number, immediate = false) {
+  if (lenis) lenis.scrollTo(y, { immediate, force: true })
+  else window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' })
+}

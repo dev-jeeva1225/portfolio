@@ -5,7 +5,7 @@ import { CountUp } from './CountUp'
 import { CursorGlow, HeroBackdrop, Magnetic, Marquee, Reveal, Rotator, SplitText, ease, spotlight } from './fx'
 import { MappingGrid } from './MappingGrid'
 import { PipelineExplorer } from './PipelineExplorer'
-import { Projects } from './Projects'
+import { ProjectFilters, ProjectGallery } from './Projects'
 import { scrollToId } from './scroll'
 import { toggleTheme, useTheme } from './theme'
 import { useCopy } from './Toast'
@@ -50,12 +50,15 @@ function Section({
   title,
   intro,
   children,
+  after,
 }: {
   id: string
   index: string
   title: string
   intro?: ReactNode
   children: ReactNode
+  /** Full-width content below the two-column header, outside the reveal animation. */
+  after?: ReactNode
 }) {
   return (
     <section id={id} className="relative scroll-mt-20 py-16 md:py-24">
@@ -88,6 +91,7 @@ function Section({
           {children}
         </Reveal>
       </div>
+      {after}
     </section>
   )
 }
@@ -312,6 +316,52 @@ function LocalTime() {
   )
 }
 
+/** A candid photo pinned over the corner of the hero demo like a print: drops in, tilts with the cursor. */
+function DeskPhoto({ className = '' }: { className?: string }) {
+  const reduce = useReducedMotion()
+  const rx = useSpring(0, { stiffness: 200, damping: 20 })
+  const ry = useSpring(0, { stiffness: 200, damping: 20 })
+
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (reduce || e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 18)
+    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 18)
+  }
+  const onLeave = () => {
+    rx.set(0)
+    ry.set(0)
+  }
+
+  return (
+    <motion.figure
+      className={`[perspective:900px] ${className}`}
+      initial={{ opacity: 0, y: -30, rotate: -12, scale: 1.1 }}
+      animate={{ opacity: 1, y: 0, rotate: 3, scale: 1 }}
+      transition={{ delay: 0.9, type: 'spring', stiffness: 170, damping: 15 }}
+    >
+      <motion.div
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+        style={{ rotateX: rx, rotateY: ry }}
+        whileHover={{ scale: 1.05, rotate: -3 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+        className="group relative h-full rounded-[3px] border border-grid bg-sheet p-[0.05em] shadow-[0_20px_40px_-18px_var(--shadow)]"
+      >
+        <span aria-hidden className="absolute -top-[0.09em] left-1/2 h-[0.2em] w-[0.6em] -translate-x-1/2 -rotate-3 bg-cobalt-wash/90 shadow-sm backdrop-blur-sm" />
+        <img
+          src="./me-at-desk.jpg"
+          alt="Jeevan at a desk, typing on a laptop beside a monitor full of code"
+          width={840}
+          height={860}
+          decoding="async"
+          className="aspect-[84/86] h-full w-auto rounded-[2px] object-cover grayscale-[25%] transition duration-700 group-hover:grayscale-0"
+        />
+      </motion.div>
+    </motion.figure>
+  )
+}
+
 function BackToTop({ show }: { show: boolean }) {
   return (
     <AnimatePresence>
@@ -343,6 +393,7 @@ function BackToTop({ show }: { show: boolean }) {
 
 export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [projectFilter, setProjectFilter] = useState('All')
   const [headerHidden, setHeaderHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const active = useActiveSection()
@@ -478,7 +529,9 @@ export default function App() {
                 <span>{profile.location}</span>
               </p>
             </Reveal>
-            <h1 className="mt-5 text-[clamp(3rem,8vw,5.75rem)] leading-[0.92] font-bold tracking-[-0.045em] [font-stretch:85%]">
+            {/* Name and photo share one row; the photo is sized in em so it always spans both name lines. */}
+            <div className="mt-5 flex items-center gap-[0.32em] text-[clamp(3rem,8vw,5.75rem)]">
+            <h1 className="leading-[0.92] font-bold tracking-[-0.045em] [font-stretch:85%]">
               <span className="block">
                 <SplitText text="Jeevan" by="char" stagger={0.045} delay={0.15} />
               </span>
@@ -495,6 +548,8 @@ export default function App() {
                 </motion.span>
               </span>
             </h1>
+            <DeskPhoto className="h-[1.84em] shrink-0" />
+            </div>
             <Reveal onLoad delay={0.55} y={10}>
               <p className="mt-5 font-mono text-[14px] text-ink-soft">
                 Currently building <Rotator words={profile.building} />
@@ -542,6 +597,7 @@ export default function App() {
             >
               <MappingGrid />
             </motion.div>
+
           </motion.div>
           <motion.button
             type="button"
@@ -701,8 +757,8 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="projects" index="05" title="Projects" intro={sectionIntros.projects}>
-          <Projects />
+        <Section id="projects" index="05" title="Projects" intro={sectionIntros.projects} after={<ProjectGallery filter={projectFilter} />}>
+          <ProjectFilters filter={projectFilter} onChange={setProjectFilter} />
         </Section>
 
         <Section id="skills" index="06" title="Skills">
