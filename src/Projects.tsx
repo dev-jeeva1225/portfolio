@@ -434,7 +434,10 @@ export function ProjectGallery({ filter }: { filter: string }) {
     const p = pinned ? Math.max((vw - cardW) / 2, 20) : 0
     geo.set({ vw, pad: p, step: cardW + GAP, cardW })
     setPad(p)
-    const d = pinned ? Math.max(t.scrollWidth - vw, 0) : 0
+    // Padding centres the first and last cards, so moving from first to last is (n - 1) steps.
+    // Computed rather than read from scrollWidth, which lags behind the padding set just above.
+    const n = t.querySelectorAll('[data-card]').length
+    const d = pinned ? Math.max((n - 1) * (cardW + GAP), 0) : 0
     dist.set(d)
     setDistance(d)
   }, [pinned, geo, dist])
@@ -546,7 +549,7 @@ export function ProjectGallery({ filter }: { filter: string }) {
           ))}
         </motion.div>
 
-        <div className={`mx-auto mt-6 flex w-full max-w-6xl items-center gap-4 px-5 md:px-8 ${pinned ? 'absolute inset-x-0 bottom-[5vh]' : ''}`}>
+        <div className={`mx-auto mt-6 flex w-full max-w-6xl items-center gap-4 px-5 md:px-8 md:pr-24 xl:pr-8 ${pinned ? 'absolute inset-x-0 bottom-[5vh]' : ''}`}>
           <p className="min-w-0 flex-1 truncate font-mono text-[12px] text-ink-soft" aria-live="polite">
             <span className="text-cobalt tabular-nums">
               {String(active + 1).padStart(2, '0')} / {String(shown.length).padStart(2, '0')}
