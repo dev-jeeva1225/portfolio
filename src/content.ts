@@ -174,6 +174,14 @@ export const fixes = [
 // (labelled by `demoLabel`), `link` a "Code" link.
 export const personal = [
   {
+    title: 'FirstMerge: from “I want to contribute” to a merged PR',
+    body: 'Takes a newcomer to their first merged open-source PR in four steps. Pick ranks 8,000+ beginner issues across 315 repos by how maintainers really treat newcomers (first-reply time and merge rate from each repo’s last 90 days), on a spinnable SVG globe. Understand is an AI code tour of the exact files to change, built ahead of time from the issue: every cited line is checked against the commit, and a tour that contains a ready-made fix is dropped, because it explains and never writes the patch. On a held-out set of 54 real issues its first file is right 63% of the time, against 32% for BM25 search. Build gives a claim template and checklist; Merge tracks the PR and explains each review in plain words. Spring Boot syncs GitHub through GraphQL into Postgres, Python batch jobs run the LLM work on free Groq and Gemini tiers with daily budgets, and visitors only ever read static files, so the sleeping API is never woken. 360+ automated tests, a k6 load test under Render’s free limits, 0 axe violations, and it runs at zero cost on Render, Neon, Vercel and GitHub Actions.',
+    tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Python', 'LLM evals', 'GitHub GraphQL', 'React 19', 'TypeScript', 'GitHub Actions'],
+    categories: ['AI and LLMs', 'Full-stack', 'Backend'],
+    live: 'https://firstmerge-one.vercel.app',
+    link: 'https://github.com/dev-jeeva1225/firstmerge',
+  },
+  {
     title: 'Prahari AI: a guard between your app and the LLM',
     body: 'An OpenAI-compatible LLM gateway built for Indian apps: point the standard OpenAI SDK at it and every call is protected. It masks Aadhaar, PAN, card and UPI details before the provider sees them and restores them in the answer, even mid-stream (100% precision and recall on 554 synthetic entities). An exact and a pgvector semantic cache cut cost, with an entity guard that refuses near-matches whose amounts or IDs differ: false hits fell from 48.1% to 0% on 216 adversarial pairs, and cache hits return in 33 ms at p95. Per-key budgets in rupees, Postgres token-bucket rate limits, and Gemini to Groq failover with Resilience4j circuit breakers. Ask Prahari, a RAG docs assistant, answers with citations using hybrid BM25 + MiniLM retrieval (Hit@5 86.7% on a held-out question set). A React dashboard shows spend, savings and a per-stage timing waterfall for every request. 400+ automated tests, 92.1% core coverage, and it runs at zero cost on Render, Neon and Vercel.',
     tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'pgvector', 'RAG', 'ONNX embeddings', 'Resilience4j', 'React 19', 'TypeScript', 'Docker'],
